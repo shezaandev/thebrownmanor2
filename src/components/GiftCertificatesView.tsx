@@ -99,7 +99,7 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
         recipientName: sendToMyself ? 'Myself' : (formData.recipientName || 'Not specified'),
         value: selectedValue!,
       });
-      
+
       // Save request to Firestore for admin to see
       try {
         await addDoc(collection(db, 'gift_requests'), {
@@ -151,7 +151,7 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="flex justify-center">
             <div className="w-44 h-44 flex items-center justify-center">
               <img
-                src="/src/assets/images/gift-certificate-hero.png"
+                src={new URL('../assets/images/gift-certificate-hero.png', import.meta.url).href}
                 alt="The Brow Manor Gift Certificate"
                 className="w-full h-full object-contain drop-shadow-xl"
                 referrerPolicy="no-referrer"
@@ -205,18 +205,16 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
             ].map((s, i) => (
               <React.Fragment key={s.num}>
                 <div className="flex flex-col items-center gap-1.5 flex-1">
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold font-sans transition-all ${
-                    step > s.num
-                      ? 'bg-rose text-cream'
-                      : step === s.num
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold font-sans transition-all ${step > s.num
+                    ? 'bg-rose text-cream'
+                    : step === s.num
                       ? 'bg-sage text-cream'
                       : 'bg-cream-dark/20 text-charcoal-light'
-                  }`}>
+                    }`}>
                     {step > s.num ? <Check className="w-3.5 h-3.5" /> : s.num}
                   </div>
-                  <span className={`text-[10px] uppercase tracking-wider font-sans text-center leading-tight ${
-                    step === s.num ? 'text-sage font-semibold' : 'text-charcoal-light'
-                  }`}>{s.label}</span>
+                  <span className={`text-[10px] uppercase tracking-wider font-sans text-center leading-tight ${step === s.num ? 'text-sage font-semibold' : 'text-charcoal-light'
+                    }`}>{s.label}</span>
                 </div>
                 {i < 1 && (
                   <div className={`h-px flex-1 mb-5 transition-all ${step > s.num ? 'bg-rose' : 'bg-cream-dark/30'}`} />
@@ -324,11 +322,10 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
                           key={value}
                           type="button"
                           onClick={() => { setSelectedValue(value); if (errors.value) setErrors(prev => ({ ...prev, value: '' })); }}
-                          className={`py-3 px-2 rounded-xs border-2 text-center transition-all cursor-pointer ${
-                            selectedValue === value
-                              ? 'border-rose bg-rose/10 text-rose'
-                              : 'border-cream-dark/40 bg-cream hover:border-rose/50 text-charcoal'
-                          }`}
+                          className={`py-3 px-2 rounded-xs border-2 text-center transition-all cursor-pointer ${selectedValue === value
+                            ? 'border-rose bg-rose/10 text-rose'
+                            : 'border-cream-dark/40 bg-cream hover:border-rose/50 text-charcoal'
+                            }`}
                         >
                           <p className="font-serif text-base font-light">A${value}</p>
                         </button>
@@ -359,11 +356,10 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
                           key={o.label}
                           type="button"
                           onClick={() => setSelectedOccasion(prev => prev === o.label ? null : o.label)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-sans transition-all cursor-pointer ${
-                            selectedOccasion === o.label
-                              ? 'border-rose bg-rose/10 text-rose font-semibold'
-                              : 'border-cream-dark/40 bg-cream text-charcoal-light hover:border-rose/40'
-                          }`}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-sans transition-all cursor-pointer ${selectedOccasion === o.label
+                            ? 'border-rose bg-rose/10 text-rose font-semibold'
+                            : 'border-cream-dark/40 bg-cream text-charcoal-light hover:border-rose/40'
+                            }`}
                         >
                           <span>{o.emoji}</span>
                           <span>{o.label}</span>
@@ -383,9 +379,8 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
                       className="inline-flex items-center gap-3 cursor-pointer group"
                       onClick={handleSendToMyselfToggle}
                     >
-                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-all ${
-                        sendToMyself ? 'bg-rose border-rose' : 'border-cream-dark/50 group-hover:border-rose/50'
-                      }`}>
+                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-all ${sendToMyself ? 'bg-rose border-rose' : 'border-cream-dark/50 group-hover:border-rose/50'
+                        }`}>
                         {sendToMyself && <Check className="w-3 h-3 text-cream" />}
                       </div>
                       <span className="text-sm text-charcoal font-sans">This gift is for me</span>
@@ -408,9 +403,8 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
                           value={formData.recipientEmail}
                           onChange={handleInputChange}
                           placeholder="Recipient's email (optional — we'll send the certificate here)"
-                          className={`w-full px-4 py-3 text-sm border rounded-xs bg-cream focus:outline-none focus:border-rose transition-colors font-sans text-charcoal placeholder:text-charcoal-light/40 ${
-                            errors.recipientEmail ? 'border-red-400' : 'border-cream-dark/40'
-                          }`}
+                          className={`w-full px-4 py-3 text-sm border rounded-xs bg-cream focus:outline-none focus:border-rose transition-colors font-sans text-charcoal placeholder:text-charcoal-light/40 ${errors.recipientEmail ? 'border-red-400' : 'border-cream-dark/40'
+                            }`}
                         />
                         {errors.recipientEmail && <p className="text-xs text-red-500 font-sans">{errors.recipientEmail}</p>}
                       </div>
@@ -430,9 +424,8 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
                       value={formData.senderName}
                       onChange={handleInputChange}
                       placeholder="Your name"
-                      className={`w-full px-4 py-3 text-sm border rounded-xs bg-cream focus:outline-none focus:border-rose transition-colors font-sans text-charcoal placeholder:text-charcoal-light/40 ${
-                        errors.senderName ? 'border-red-400' : 'border-cream-dark/40'
-                      }`}
+                      className={`w-full px-4 py-3 text-sm border rounded-xs bg-cream focus:outline-none focus:border-rose transition-colors font-sans text-charcoal placeholder:text-charcoal-light/40 ${errors.senderName ? 'border-red-400' : 'border-cream-dark/40'
+                        }`}
                     />
                     {errors.senderName && <p className="text-xs text-red-500 font-sans">{errors.senderName}</p>}
 
@@ -442,9 +435,8 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
                       value={formData.buyerEmail}
                       onChange={handleInputChange}
                       placeholder="Your email — receipts and updates will be sent here"
-                      className={`w-full px-4 py-3 text-sm border rounded-xs bg-cream focus:outline-none focus:border-rose transition-colors font-sans text-charcoal placeholder:text-charcoal-light/40 ${
-                        errors.buyerEmail ? 'border-red-400' : 'border-cream-dark/40'
-                      }`}
+                      className={`w-full px-4 py-3 text-sm border rounded-xs bg-cream focus:outline-none focus:border-rose transition-colors font-sans text-charcoal placeholder:text-charcoal-light/40 ${errors.buyerEmail ? 'border-red-400' : 'border-cream-dark/40'
+                        }`}
                     />
                     {errors.buyerEmail && <p className="text-xs text-red-500 font-sans">{errors.buyerEmail}</p>}
                   </div>
